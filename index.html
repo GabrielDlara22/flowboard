@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flowboard — Kanban + Pomodoro</title>
+  <meta name="description" content="Kanban com Pomodoro integrado, estatísticas e modo offline. Zero dependências." />
+  <meta name="theme-color" content="#0f1115" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="28" height="28" />
+      <span>Flowboard</span>
+    </div>
+    <label class="search">
+      <span class="sr-only">Buscar</span>
+      <input id="search" type="search" placeholder="Buscar tarefas ou #tags  ( / )" autocomplete="off" />
+    </label>
+    <div class="actions">
+      <button id="btn-new" class="btn primary" title="Nova tarefa (N)">+ Nova</button>
+      <button id="btn-stats" class="btn ghost" title="Estatísticas">📊</button>
+      <button id="btn-theme" class="btn ghost" title="Alternar tema">🌓</button>
+      <details class="menu">
+        <summary class="btn ghost" title="Mais opções">⋯</summary>
+        <div class="menu-list">
+          <button id="btn-export">Exportar JSON</button>
+          <label class="as-button">Importar JSON<input id="file-import" type="file" accept="application/json" hidden /></label>
+          <button id="btn-reset" class="danger">Apagar tudo</button>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <section class="timer" id="timer" aria-live="polite">
+    <div class="timer-modes" role="tablist">
+      <button data-mode="focus" class="active">Foco</button>
+      <button data-mode="short">Pausa curta</button>
+      <button data-mode="long">Pausa longa</button>
+    </div>
+    <div class="timer-display" id="timer-display">25:00</div>
+    <div class="timer-card" id="timer-card">Nenhuma tarefa selecionada</div>
+    <div class="timer-controls">
+      <button id="timer-toggle" class="btn primary">Iniciar</button>
+      <button id="timer-reset" class="btn ghost">Reiniciar</button>
+    </div>
+    <div class="progress"><div id="overall-progress"></div></div>
+  </section>
+
+  <main class="board" id="board"></main>
+
+  <dialog id="card-dialog">
+    <form method="dialog" id="card-form">
+      <h2 id="dialog-title">Nova tarefa</h2>
+      <label>Título<input name="title" required maxlength="120" /></label>
+      <label>Descrição<textarea name="description" rows="4" maxlength="2000"></textarea></label>
+      <div class="row">
+        <label>Prioridade
+          <select name="priority">
+            <option value="baixa">Baixa</option>
+            <option value="media" selected>Média</option>
+            <option value="alta">Alta</option>
+          </select>
+        </label>
+        <label>Tags<input name="tags" placeholder="trabalho, estudo" /></label>
+      </div>
+      <menu>
+        <button type="button" id="btn-delete" class="btn danger">Excluir</button>
+        <span class="spacer"></span>
+        <button value="cancel" formnovalidate class="btn ghost">Cancelar</button>
+        <button value="save" class="btn primary">Salvar</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="stats-dialog">
+    <h2>Seu progresso</h2>
+    <div class="stat-grid" id="stat-grid"></div>
+    <h3>Concluídas nos últimos 7 dias</h3>
+    <div class="chart" id="chart"></div>
+    <form method="dialog"><button class="btn primary">Fechar</button></form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <footer class="footer">
+    Feito com JavaScript puro · <kbd>N</kbd> nova · <kbd>/</kbd> buscar · <kbd>Esc</kbd> fechar
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

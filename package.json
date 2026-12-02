@@ -1,0 +1,16 @@
+{
+  "name": "flowboard",
+  "version": "1.0.0",
+  "description": "Kanban com Pomodoro integrado, estatísticas e modo offline. Zero dependências.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["kanban", "pomodoro", "pwa", "productivity", "vanilla-js"]
+}
